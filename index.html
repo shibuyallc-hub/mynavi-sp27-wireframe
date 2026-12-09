@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>マイナビSP ワイヤーフレーム</title>
+<meta name="claude:search" content="マイナビ2027スペシャル情報LPのデスクトップワイヤーフレーム。動画9本テーマ3セクション・職種2種6仕事の構成。モノクロ・1440px幅のLP設計図。">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #1a1a1a; background: #fff; }
+
+  .gnav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: #fff; border-bottom: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 60px;
+  }
+  .gnav-logo-wrap { display: flex; align-items: center; gap: 0; }
+  .gnav-logo-block {
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #333;
+    padding: 0 16px; border-right: 1px solid #ddd; line-height: 1;
+  }
+  .gnav-logo-block:first-child { padding-left: 0; }
+  .gnav-logo-block:last-child { border-right: none; color: #555; font-weight: 400; }
+  .gnav-entry {
+    background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 10px 28px; letter-spacing: .08em; text-decoration: none; white-space: nowrap;
+  }
+
+  .kv {
+    margin-top: 60px; height: 420px;
+    background: linear-gradient(145deg, #c8c8c8 0%, #e0e0e0 40%, #c0c0c0 100%);
+    position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .kv::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,0,0,.03) 10px, rgba(0,0,0,.03) 11px);
+  }
+  .kv-inner { position: relative; z-index: 1; text-align: center; }
+  .kv-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #888; margin-bottom: 20px; }
+  .kv-catch { font-size: 44px; font-weight: 800; color: #1a1a1a; line-height: 1.25; margin-bottom: 16px; }
+  .kv-sub { font-size: 15px; color: #555; line-height: 1.8; }
+  .kv-dummy-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,.3); color: rgba(255,255,255,.7);
+    font-size: 10px; padding: 7px 20px; text-align: left;
+  }
+
+  .section-header { padding: 56px 120px 28px; border-bottom: 1px solid #e8e8e8; }
+  .section-header-label {
+    display: inline-block; background: #1a1a1a; color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: .15em; padding: 5px 12px; margin-bottom: 14px;
+  }
+  .section-header h2 { font-size: 24px; font-weight: 800; color: #1a1a1a; margin-bottom: 8px; }
+  .section-header p { font-size: 13px; color: #777; line-height: 1.8; max-width: 600px; }
+
+  .video-section { padding: 36px 120px 56px; }
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .video-card { background: #fff; border: 1px solid #e5e5e5; overflow: hidden; display: flex; flex-direction: column; }
+  .video-card-thumb {
+    aspect-ratio: 9 / 16; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon {
+    position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon::after {
+    content: ''; width: 0; height: 0;
+    border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+    border-left: 18px solid #1a1a1a; margin-left: 4px;
+  }
+  .video-dummy-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,.35); color: rgba(255,255,255,.75); font-size: 9px; padding: 5px 10px;
+  }
+  .vt-a1{background:linear-gradient(145deg,#b8b8b8 0%,#d8d8d8 50%,#c0c0c0 100%)}
+  .vt-a2{background:linear-gradient(165deg,#c4c4c4 0%,#aaaaaa 60%,#c8c8c8 100%)}
+  .vt-a3{background:linear-gradient(120deg,#cccccc 0%,#b4b4b4 40%,#d4d4d4 100%)}
+  .vt-b1{background:linear-gradient(155deg,#a8a8a8 0%,#d0d0d0 55%,#b8b8b8 100%)}
+  .vt-b2{background:linear-gradient(135deg,#d4d4d4 0%,#bcbcbc 50%,#c8c8c8 100%)}
+  .vt-b3{background:linear-gradient(150deg,#b0b0b0 0%,#cecece 45%,#bababa 100%)}
+  .vt-c1{background:linear-gradient(130deg,#c8c8c8 0%,#aaaaaa 55%,#d0d0d0 100%)}
+  .vt-c2{background:linear-gradient(160deg,#d8d8d8 0%,#b8b8b8 50%,#c4c4c4 100%)}
+  .vt-c3{background:linear-gradient(140deg,#acacac 0%,#d4d4d4 60%,#b4b4b4 100%)}
+
+  .video-card-body { padding: 18px 18px 22px; }
+  .video-num { font-size: 10px; font-weight: 700; letter-spacing: .15em; color: #aaa; margin-bottom: 5px; }
+  .video-title { font-size: 15px; font-weight: 800; color: #1a1a1a; margin-bottom: 6px; line-height: 1.4; }
+  .video-desc { font-size: 12px; color: #777; line-height: 1.7; }
+
+  .cta-mid {
+    border-top: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8;
+    padding: 32px 120px; display: flex; align-items: center; justify-content: center; gap: 24px;
+    background: #f5f5f5;
+  }
+  .cta-mid-text { font-size: 14px; color: #555; }
+  .cta-mid-btn {
+    background: #1a1a1a; color: #fff; font-size: 13px; font-weight: 700;
+    padding: 14px 40px; letter-spacing: .08em; text-decoration: none; white-space: nowrap;
+  }
+
+  .more-section { background: #f5f5f5; border-top: 1px solid #e0e0e0; }
+  .more-section-header { padding: 56px 120px 32px; border-bottom: 1px solid #e0e0e0; }
+  .more-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #aaa; margin-bottom: 10px; }
+  .more-section-header h2 { font-size: 28px; font-weight: 800; color: #1a1a1a; }
+
+  .shokushu-block { padding: 0 120px 56px; }
+  .shokushu-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #aaa;
+    padding: 36px 0 20px; border-top: 1px solid #e0e0e0;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .shokushu-name-tag {
+    display: inline-block; background: #1a1a1a; color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: .1em; padding: 4px 12px;
+  }
+  .job-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .job-card {
+    background: #fff; border: 1px solid #e5e5e5; display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .job-card-photo {
+    height: 160px; position: relative; overflow: hidden; display: flex; align-items: flex-end;
+  }
+  .photo-silhouette {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .sil-head { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .sil-body { width: 46px; height: 38px; border-radius: 6px 6px 0 0; background: rgba(255,255,255,.2); }
+  .photo-dummy-label {
+    position: relative; z-index: 1; background: rgba(0,0,0,.35); color: rgba(255,255,255,.7);
+    font-size: 9px; padding: 4px 10px; width: 100%; line-height: 1.5;
+  }
+  .shokushu-ribbon {
+    position: absolute; top: 0; left: 0; z-index: 2; background: #1a1a1a; color: #fff;
+    font-size: 9px; font-weight: 700; letter-spacing: .1em; padding: 5px 10px;
+  }
+  .jt-01{background:linear-gradient(145deg,#b8b8b8 0%,#d8d8d8 50%,#c0c0c0 100%)}
+  .jt-02{background:linear-gradient(165deg,#c4c4c4 0%,#aaaaaa 60%,#c8c8c8 100%)}
+  .jt-03{background:linear-gradient(120deg,#cccccc 0%,#b4b4b4 40%,#d4d4d4 100%)}
+  .jt-04{background:linear-gradient(155deg,#a8a8a8 0%,#d0d0d0 55%,#b8b8b8 100%)}
+  .jt-05{background:linear-gradient(135deg,#d4d4d4 0%,#bcbcbc 50%,#c8c8c8 100%)}
+  .jt-06{background:linear-gradient(150deg,#b0b0b0 0%,#cecece 45%,#bababa 100%)}
+
+  .job-card-body { padding: 18px 18px 22px; flex: 1; display: flex; flex-direction: column; }
+  .job-shokushu-tag {
+    display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5;
+    font-size: 10px; color: #777; padding: 2px 8px; letter-spacing: .04em;
+    margin-bottom: 8px; align-self: flex-start;
+  }
+  .job-title { font-size: 16px; font-weight: 800; color: #1a1a1a; margin-bottom: 4px; line-height: 1.4; }
+  .job-meta { font-size: 11px; color: #999; margin-bottom: 10px; line-height: 1.5; }
+  .job-desc {
+    font-size: 12px; color: #555; line-height: 1.8; flex: 1;
+    border-left: 2px solid #e8e8e8; padding-left: 10px; margin-bottom: 14px;
+  }
+  .job-link { font-size: 11px; font-weight: 700; color: #1a1a1a; letter-spacing: .06em; }
+
+  footer {
+    background: #111; color: #666; font-size: 11px;
+    padding: 24px 120px; display: flex; justify-content: space-between; align-items: center;
+  }
+</style>
+</head>
+<body>
+
+<nav class="gnav">
+  <div class="gnav-logo-wrap">
+    <div class="gnav-logo-block">マイナビ2027</div>
+    <div class="gnav-logo-block">○○株式会社</div>
+  </div>
+  <a class="gnav-entry" href="#">ENTRY</a>
+</nav>
+
+<div class="kv">
+  <div class="kv-inner">
+    <div class="kv-label">KEY VISUAL / CATCH COPY</div>
+    <div class="kv-catch">キャッチコピーが<br>入ります。</div>
+    <div class="kv-sub">サブキャッチコピー / LP概要テキストが入ります</div>
+  </div>
+  <div class="kv-dummy-label">写真: キービジュアル（社屋・職場・社員イメージ等）</div>
+</div>
+
+<!-- THEME A -->
+<div class="section-header">
+  <div class="section-header-label">THEME A</div>
+  <h2>テーマAのタイトル（例：社員の魅力）</h2>
+  <p>テーマAの説明テキストが入ります。動画3本でこのテーマを紹介します。</p>
+</div>
+<div class="video-section">
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-card-thumb vt-a1"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">A-01</div><div class="video-title">動画①のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+    <div class="video-card">
+      <div class="video-card-thumb vt-a2"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">A-02</div><div class="video-title">動画②のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+    <div class="video-card">
+      <div class="video-card-thumb vt-a3"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">A-03</div><div class="video-title">動画③のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- THEME B -->
+<div class="section-header">
+  <div class="section-header-label">THEME B</div>
+  <h2>テーマBのタイトル（例：働く環境）</h2>
+  <p>テーマBの説明テキストが入ります。動画3本でこのテーマを紹介します。</p>
+</div>
+<div class="video-section">
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-card-thumb vt-b1"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">B-01</div><div class="video-title">動画④のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+    <div class="video-card">
+      <div class="video-card-thumb vt-b2"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">B-02</div><div class="video-title">動画⑤のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+    <div class="video-card">
+      <div class="video-card-thumb vt-b3"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">B-03</div><div class="video-title">動画⑥のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- THEME C -->
+<div class="section-header">
+  <div class="section-header-label">THEME C</div>
+  <h2>テーマCのタイトル（例：仕事紹介）</h2>
+  <p>テーマCの説明テキストが入ります。動画3本でこのテーマを紹介します。</p>
+</div>
+<div class="video-section">
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-card-thumb vt-c1"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">C-01</div><div class="video-title">動画⑦のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+    <div class="video-card">
+      <div class="video-card-thumb vt-c2"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">C-02</div><div class="video-title">動画⑧のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+    <div class="video-card">
+      <div class="video-card-thumb vt-c3"><div class="play-icon"></div><div class="video-dummy-label">動画サムネイル（縦型・9:16）</div></div>
+      <div class="video-card-body"><div class="video-num">C-03</div><div class="video-title">動画⑨のタイトル</div><div class="video-desc">動画の内容を表すキャプションテキストが入ります。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 中間CTA -->
+<div class="cta-mid">
+  <span class="cta-mid-text">エントリーはこちらから</span>
+  <a class="cta-mid-btn" href="#">エントリー →</a>
+</div>
+
+<!-- もっと詳しく知りたい方へ -->
+<div class="more-section">
+  <div class="more-section-header">
+    <div class="more-eyebrow">もっと詳しく知りたい方へ</div>
+    <h2>職種・仕事紹介</h2>
+  </div>
+  <div class="shokushu-block">
+
+    <div class="shokushu-label">
+      <span class="shokushu-name-tag">職種A</span>
+      職種Aのタイトル（例：営業系総合職）
+    </div>
+    <div class="job-grid">
+      <div class="job-card">
+        <div class="job-card-photo jt-01"><span class="shokushu-ribbon">営業系総合職 — 仕事①</span><div class="photo-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div><div class="photo-dummy-label">写真: 業務シーン</div></div>
+        <div class="job-card-body"><span class="job-shokushu-tag">営業系総合職</span><div class="job-title">仕事①のタイトル</div><div class="job-meta">担当部署・グループ名 ／ 仕事の種別</div><div class="job-desc">仕事の概要テキストが入ります。どのような業務を担当するのか、どんなやりがいがあるのかを2〜3文程度で説明します。</div></div>
+      </div>
+      <div class="job-card">
+        <div class="job-card-photo jt-02"><span class="shokushu-ribbon">営業系総合職 — 仕事②</span><div class="photo-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div><div class="photo-dummy-label">写真: 業務シーン</div></div>
+        <div class="job-card-body"><span class="job-shokushu-tag">営業系総合職</span><div class="job-title">仕事②のタイトル</div><div class="job-meta">担当部署・グループ名 ／ 仕事の種別</div><div class="job-desc">仕事の概要テキストが入ります。どのような業務を担当するのか、どんなやりがいがあるのかを2〜3文程度で説明します。</div></div>
+      </div>
+      <div class="job-card">
+        <div class="job-card-photo jt-03"><span class="shokushu-ribbon">営業系総合職 — 仕事③</span><div class="photo-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div><div class="photo-dummy-label">写真: 業務シーン</div></div>
+        <div class="job-card-body"><span class="job-shokushu-tag">営業系総合職</span><div class="job-title">仕事③のタイトル</div><div class="job-meta">担当部署・グループ名 ／ 仕事の種別</div><div class="job-desc">仕事の概要テキストが入ります。どのような業務を担当するのか、どんなやりがいがあるのかを2〜3文程度で説明します。</div></div>
+      </div>
+    </div>
+
+    <div class="shokushu-label">
+      <span class="shokushu-name-tag">職種B</span>
+      職種Bのタイトル（例：技術系総合職）
+    </div>
+    <div class="job-grid">
+      <div class="job-card">
+        <div class="job-card-photo jt-04"><span class="shokushu-ribbon">技術系総合職 — 仕事④</span><div class="photo-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div><div class="photo-dummy-label">写真: 業務シーン</div></div>
+        <div class="job-card-body"><span class="job-shokushu-tag">技術系総合職</span><div class="job-title">仕事④のタイトル</div><div class="job-meta">担当部署・グループ名 ／ 仕事の種別</div><div class="job-desc">仕事の概要テキストが入ります。どのような業務を担当するのか、どんなやりがいがあるのかを2〜3文程度で説明します。</div></div>
+      </div>
+      <div class="job-card">
+        <div class="job-card-photo jt-05"><span class="shokushu-ribbon">技術系総合職 — 仕事⑤</span><div class="photo-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div><div class="photo-dummy-label">写真: 業務シーン</div></div>
+        <div class="job-card-body"><span class="job-shokushu-tag">技術系総合職</span><div class="job-title">仕事⑤のタイトル</div><div class="job-meta">担当部署・グループ名 ／ 仕事の種別</div><div class="job-desc">仕事の概要テキストが入ります。どのような業務を担当するのか、どんなやりがいがあるのかを2〜3文程度で説明します。</div></div>
+      </div>
+      <div class="job-card">
+        <div class="job-card-photo jt-06"><span class="shokushu-ribbon">技術系総合職 — 仕事⑥</span><div class="photo-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div><div class="photo-dummy-label">写真: 業務シーン</div></div>
+        <div class="job-card-body"><span class="job-shokushu-tag">技術系総合職</span><div class="job-title">仕事⑥のタイトル</div><div class="job-meta">担当部署・グループ名 ／ 仕事の種別</div><div class="job-desc">仕事の概要テキストが入ります。どのような業務を担当するのか、どんなやりがいがあるのかを2〜3文程度で説明します。</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span>© ○○株式会社</span>
+  <span style="color:#444;font-size:10px">【ワイヤーフレーム】マイナビ2027 スペシャル情報</span>
+</footer>
+
+</body>
+</html>
